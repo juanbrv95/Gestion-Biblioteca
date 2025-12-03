@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-warning">{{ 'Editar Libro' if book else 'Agregar Libro' }}</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.title.label(class_='form-label') }}
+    {{ form.title(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.author.label(class_='form-label') }}
+    {{ form.author(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.year.label(class_='form-label') }}
+    {{ form.year(class_='form-control') }}
+  </div>
+  {{ form.submit(class_='btn btn-primary') }}
+  <a class="btn btn-secondary" href="{{ url_for('libros') }}">Cancelar</a>
+</form>
+{% endblock %}

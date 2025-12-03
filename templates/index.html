@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h1 class="text-warning">Gestion de Biblioteca</h1>
+    <p>Bienvenido al panel de administración.</p>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h5>Total libros</h5>
+            <p class="h3">{{ total_books }}</p>
+          </div>
+          <div class="col">
+            <h5>Total usuarios</h5>
+            <p class="h3">{{ total_users }}</p>
+          </div>
+          <div class="col">
+            <h5>Préstamos activos</h5>
+            <p class="h3">{{ active_loans }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Libros por año</h5>
+        <canvas id="booksChart" width="400" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <img src="{{ url_for('static', filename='img/libros.png') }}" class="img-fluid rounded" alt="ref">
+  </div>
+</div>
+
+<script>
+const labels = {{ chart_labels|tojson }};
+const values = {{ chart_values|tojson }};
+const ctx = document.getElementById('booksChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Libros',
+            data: values
+        }]
+    }
+});
+</script>
+{% endblock %}

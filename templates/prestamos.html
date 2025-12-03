@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="text-warning">Préstamos</h2>
+  <a class="btn btn-success" href="{{ url_for('nuevo_prestamo') }}">Nuevo Préstamo</a>
+</div>
+<table class="table table-dark table-striped">
+  <thead><tr><th>ID</th><th>Libro</th><th>Usuario</th><th>Fecha</th><th>Devuelto</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for l in loans %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.book.title }}</td>
+      <td>{{ l.user.name }}</td>
+      <td>{{ l.loan_date }}</td>
+      <td>{{ 'Sí' if l.returned else 'No' }}</td>
+      <td>
+        {% if not l.returned %}
+        <form action="{{ url_for('devolver_prestamo', loan_id=l.id) }}" method="post" class="d-inline">
+          <button class="btn btn-sm btn-warning">Devolver</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No hay préstamos</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,4 @@
+body { background-color: #111; color: #eee; }
+.card { background-color: #1b1b1b; color: #fff; }
+.table th, .table td { vertical-align: middle; }
+.text-warning { color: #ff7f2a !important; }

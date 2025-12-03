@@ -1,0 +1,186 @@
+# 📚 Gestión de Biblioteca – Aplicación Web (Flask)
+
+Este proyecto es una aplicación web completa para la gestión de una biblioteca. Permite administrar **usuarios, libros y préstamos**, con sistema de autenticación, panel de administración, formularios dinámicos y base de datos con migraciones.
+
+---
+
+## 🚀 Tecnologías utilizadas
+
+### **Backend**
+
+* **Python 3.11+**
+* **Flask** (framework principal)
+* **Flask-WTF** (formularios con validaciones)
+* **Flask-Login** (autenticación de usuarios)
+* **Flask-Migrate** (migraciones con SQLAlchemy)
+* **SQLAlchemy** (ORM para manejar la base de datos)
+
+### **Frontend**
+
+* **HTML5 / Jinja2** (templates dinámicos)
+* **Bootstrap 5** (estilos, grid y componentes)
+* **CSS personalizado**
+* **JavaScript** (funcionalidades dinámicas)
+* **Chart.js** (gráficos en dashboard)
+
+### **Base de datos**
+
+* **SQLite** (modo local y simple de usar)
+
+---
+
+## 🧩 Funcionalidades de la aplicación
+
+### ✔️ **Autenticación de usuarios**
+
+* Registro de usuarios
+* Inicio de sesión
+* Cerrar sesión
+* Restricción de rutas
+
+### ✔️ **Gestión de Libros**
+
+* Crear libros
+* Editar libros
+* Eliminar libros
+* Visualizar listado completo
+
+### ✔️ **Gestión de Usuarios**
+
+* Creación de usuarios
+* Edición
+* Eliminación
+* Listado general
+
+### ✔️ **Gestión de Préstamos**
+
+* Registrar préstamos
+* Marcar devolución
+* Ver reservas activas
+
+### ✔️ **Dashboard administrativo**
+
+Incluye:
+
+* Total de libros
+* Total de usuarios
+* Préstamos activos
+* Gráfico: Libros por año
+* Imagen ilustrativa del sistema
+
+### ✔️ **Archivos estáticos**
+
+* Bootstrap
+* CSS propio
+* JavaScript propio
+* Imagen `libros.png`
+
+---
+
+## 📦 Estructura del proyecto
+
+```
+Proyecto-Biblioteca/
+│
+├── app.py                 # Archivo principal Flask
+├── config.py              # Configuraciones generales
+├── extensions.py          # Inicialización de extensiones: DB, Login, Migrate
+├── models.py              # Modelos SQLAlchemy (User, Book, Loan)
+├── forms.py               # Formularios WTForms
+├── library.db             # Base de datos SQLite
+├── requirements.txt       # Dependencias del proyecto
+│
+├── migrations/            # Migraciones de base de datos
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── img/
+│       └── libros.png
+│
+└── templates/
+    ├── base.html
+    ├── index.html
+    ├── login.html
+    ├── register.html
+    ├── usuarios.html
+    ├── user_form.html
+    ├── libros.html
+    ├── book_form.html
+    ├── prestamos.html
+    └── loan_form.html
+```
+
+---
+
+## 🔧 Instalación y ejecución
+
+### 1️⃣ Crear entorno virtual
+
+```
+python -m venv venv
+```
+
+### 2️⃣ Activar entorno
+
+Windows:
+
+```
+venv\Scripts\activate
+```
+
+Linux / Mac:
+
+```
+source venv/bin/activate
+```
+
+### 3️⃣ Instalar dependencias
+
+```
+pip install -r requirements.txt
+```
+
+### 4️⃣ Inicializar migraciones
+
+```
+flask db init
+flask db migrate -m "Initial migration"
+flask db upgrade
+```
+
+### 5️⃣ Ejecutar el servidor
+
+```
+python app.py
+```
+
+---
+
+## 🧬 Códigos listos para subir a GitHub
+
+### 📌 Crear repositorio
+
+```
+git init
+git add .
+git commit -m "Proyecto Biblioteca - Primera versión"
+```
+
+### 📌 Subir a GitHub
+
+```
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git push -u origin main
+```
+
+---
+
+## ✨ Autor
+
+Desarrollado por Juan Ignacio Barva.
+
+Si necesitás mejorar el diseño o agregar más funcionalidades, ¡escribime y seguimos! 🚀
