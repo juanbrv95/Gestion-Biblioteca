@@ -1,0 +1,35 @@
+# Entorno virtual
+Biblioteca/
+
+# Base de datos
+library.db
+
+# Archivos de Python compilados
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos de distribución
+*.egg-info/
+dist/
+build/
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# Archivos de configuración local
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
